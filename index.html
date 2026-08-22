@@ -1,0 +1,1454 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>CampusConnect - Principal Availability</title>
+
+<style>
+* {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+}
+
+body {
+    font-family: Arial, sans-serif;
+    background: #f5f7fb;
+    color: #172033;
+}
+
+/* Layout */
+.app {
+    display: flex;
+    min-height: 100vh;
+}
+
+/* Sidebar */
+.sidebar {
+    width: 245px;
+    background: linear-gradient(180deg, #111c4e, #312e81);
+    color: white;
+    padding: 25px 15px;
+}
+
+.logo {
+    font-size: 23px;
+    font-weight: bold;
+    margin-bottom: 35px;
+    padding: 0 10px;
+}
+
+.logo span {
+    color: #60a5fa;
+}
+
+.nav button {
+    width: 100%;
+    border: none;
+    background: transparent;
+    color: #dbeafe;
+    text-align: left;
+    padding: 14px 12px;
+    border-radius: 10px;
+    margin: 4px 0;
+    cursor: pointer;
+    font-size: 14px;
+}
+
+.nav button:hover,
+.nav button.active {
+    background: linear-gradient(135deg, #4f46e5, #2563eb);
+}
+
+/* Main */
+.main {
+    flex: 1;
+    padding: 30px;
+}
+
+.top {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 25px;
+}
+
+.top h1 {
+    font-size: 28px;
+}
+
+.top p {
+    color: #64748b;
+    margin-top: 6px;
+}
+
+.user {
+    background: white;
+    padding: 10px 15px;
+    border-radius: 20px;
+    border: 1px solid #e2e8f0;
+}
+
+/* Cards */
+.cards {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 18px;
+    margin-bottom: 25px;
+}
+
+.card {
+    background: white;
+    border: 1px solid #e2e8f0;
+    border-radius: 15px;
+    padding: 20px;
+    box-shadow: 0 5px 20px rgba(15, 23, 42, 0.05);
+}
+
+.card:hover {
+    transform: translateY(-3px);
+    transition: 0.2s;
+}
+
+.num {
+    font-size: 28px;
+    font-weight: bold;
+    margin: 10px 0;
+}
+
+.muted {
+    color: #64748b;
+    font-size: 14px;
+}
+
+.green {
+    color: #15803d;
+}
+
+.blue {
+    color: #2563eb;
+}
+
+.orange {
+    color: #c2410c;
+}
+
+/* Sections */
+.section-title {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 15px;
+}
+
+/* Principal Profile */
+.panel {
+    background: white;
+    border: 1px solid #e2e8f0;
+    border-radius: 15px;
+    padding: 22px;
+    margin-bottom: 20px;
+    box-shadow: 0 5px 20px rgba(15, 23, 42, 0.05);
+}
+
+.profile {
+    display: flex;
+    align-items: center;
+    gap: 18px;
+}
+
+.avatar {
+    width: 70px;
+    height: 70px;
+    border-radius: 50%;
+    background: linear-gradient(135deg, #dbeafe, #e0e7ff);
+    display: grid;
+    place-items: center;
+    color: #3730a3;
+    font-size: 22px;
+    font-weight: bold;
+}
+
+.profile-info {
+    flex: 1;
+}
+
+/* Status */
+.badge {
+    display: inline-block;
+    padding: 6px 10px;
+    border-radius: 20px;
+    font-size: 12px;
+    font-weight: bold;
+    margin-top: 7px;
+}
+
+.available {
+    background: #dcfce7;
+    color: #166534;
+}
+
+.busy {
+    background: #ffedd5;
+    color: #9a3412;
+}
+
+.meeting {
+    background: #fee2e2;
+    color: #991b1b;
+}
+
+/* Schedule */
+.queue-row {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 15px 0;
+    border-bottom: 1px solid #e2e8f0;
+}
+
+.queue-row:last-child {
+    border-bottom: none;
+}
+
+/* Buttons */
+.primary {
+    border: none;
+    background: linear-gradient(135deg, #4f46e5, #2563eb);
+    color: white;
+    padding: 11px 15px;
+    border-radius: 9px;
+    cursor: pointer;
+    font-weight: bold;
+}
+
+.primary:hover {
+    background: #3730a3;
+}
+
+.secondary {
+    border: 1px solid #cbd5e1;
+    background: white;
+    padding: 10px 14px;
+    border-radius: 9px;
+    cursor: pointer;
+}
+
+.secondary:hover {
+    background: #eef2ff;
+}
+
+/* Hidden Pages */
+.hidden {
+    display: none;
+}
+
+/* Staff */
+.staff-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 18px;
+}
+
+.staff {
+    background: white;
+    border: 1px solid #e2e8f0;
+    border-radius: 15px;
+    padding: 18px;
+}
+
+.staff:hover {
+    transform: translateY(-3px);
+    transition: 0.2s;
+}
+
+.staff-head {
+    display: flex;
+    gap: 12px;
+    align-items: center;
+}
+
+.staff .avatar {
+    width: 48px;
+    height: 48px;
+    font-size: 15px;
+}
+
+.details {
+    color: #64748b;
+    font-size: 14px;
+    line-height: 1.8;
+    margin: 15px 0;
+}
+
+/* Modal */
+.modal-bg {
+    position: fixed;
+    inset: 0;
+    background: rgba(15, 23, 42, 0.6);
+    display: none;
+    align-items: center;
+    justify-content: center;
+    padding: 20px;
+}
+
+.modal {
+    background: white;
+    width: 420px;
+    max-width: 100%;
+    border-radius: 16px;
+    padding: 25px;
+    box-shadow: 0 20px 60px rgba(0,0,0,0.2);
+}
+
+.modal h2 {
+    margin-bottom: 15px;
+}
+
+.modal label {
+    display: block;
+    font-size: 13px;
+    font-weight: bold;
+    margin: 14px 0 6px;
+}
+
+.modal select {
+    width: 100%;
+    padding: 11px;
+    border: 1px solid #cbd5e1;
+    border-radius: 9px;
+}
+
+.modal-actions {
+    display: flex;
+    gap: 10px;
+    margin-top: 20px;
+}
+
+.modal-actions button {
+    flex: 1;
+}
+
+/* Notification */
+.toast {
+    position: fixed;
+    right: 20px;
+    bottom: 20px;
+    background: #172554;
+    color: white;
+    padding: 14px 18px;
+    border-radius: 10px;
+    display: none;
+}
+
+/* Mobile */
+@media (max-width: 850px) {
+
+    .sidebar {
+        display: none;
+    }
+
+    .main {
+        padding: 20px;
+    }
+
+    .cards {
+        grid-template-columns: 1fr;
+    }
+
+    .staff-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .top {
+        gap: 10px;
+        align-items: flex-start;
+    }
+}
+</style>
+</head>
+
+<body>
+
+<div class="app">
+
+<!-- SIDEBAR -->
+<aside class="sidebar">
+
+    <div class="logo">
+        Campus<span>Connect</span>
+    </div>
+
+    <div class="nav">
+
+        <button class="active"
+        onclick="showPage('dashboard', this)">
+            🏠 Dashboard
+        </button>
+
+        <button onclick="showPage('principal', this)">
+            👔 Principal Availability
+        </button>
+
+        <button onclick="showPage('appointments', this)">
+            📅 My Appointments
+        </button>
+
+        <button onclick="showPage('queue', this)">
+            🎫 My Queue
+        </button>
+
+        <button onclick="showPage('staff', this)">
+            👥 Staff Availability
+        </button>
+
+    </div>
+
+</aside>
+
+
+<!-- MAIN CONTENT -->
+<main class="main">
+
+<div class="top">
+
+    <div>
+        <h1 id="pageTitle">
+            Good morning, Student 👋
+        </h1>
+
+        <p id="pageSub">
+            Check availability before visiting the office.
+        </p>
+    </div>
+
+    <div class="user">
+        Student • CSE
+    </div>
+
+</div>
+
+
+<!-- ================= DASHBOARD ================= -->
+
+<section id="dashboard">
+
+<div class="cards">
+
+    <div class="card">
+
+        <div class="muted">
+            Principal Status
+        </div>
+
+        <div class="num green">
+            Available
+        </div>
+
+        <div class="muted">
+            Available until 12:30 PM
+        </div>
+
+    </div>
+
+
+    <div class="card">
+
+        <div class="muted">
+            My Appointments
+        </div>
+
+        <div class="num blue">
+            2
+        </div>
+
+        <div class="muted">
+            Upcoming appointments
+        </div>
+
+    </div>
+
+
+    <div class="card">
+
+        <div class="muted">
+            Principal Queue
+        </div>
+
+        <div class="num orange">
+            #3
+        </div>
+
+        <div class="muted">
+            Students waiting
+        </div>
+
+    </div>
+
+</div>
+
+
+<div class="section-title">
+
+    <h2>
+        Principal Availability
+    </h2>
+
+    <button class="secondary"
+    onclick="showPage('principal')">
+        View Details
+    </button>
+
+</div>
+
+
+<div class="panel">
+
+<div class="profile">
+
+    <div class="avatar">
+        MS
+    </div>
+
+    <div class="profile-info">
+
+        <h2>
+            Dr. Meena Sharma
+        </h2>
+
+        <div class="muted">
+            Principal • Administration
+        </div>
+
+        <span class="badge available">
+            ● Available Now
+        </span>
+
+    </div>
+
+    <button class="primary"
+    onclick="openModal('Dr. Meena Sharma','Principal')">
+
+        Book Appointment
+
+    </button>
+
+</div>
+
+</div>
+
+</section>
+
+
+
+<!-- ================= PRINCIPAL PAGE ================= -->
+
+<section id="principal" class="hidden">
+
+<div class="section-title">
+
+<div>
+
+<h2>
+    Principal Availability
+</h2>
+
+<p class="muted">
+    Check the Principal's current status before visiting the office.
+</p>
+
+</div>
+
+<span class="badge available">
+    ● Live Status
+</span>
+
+</div>
+
+
+<!-- Principal Profile -->
+
+<div class="panel">
+
+<div class="profile">
+
+    <div class="avatar">
+        MS
+    </div>
+
+    <div class="profile-info">
+
+        <h2>
+            Dr. Meena Sharma
+        </h2>
+
+        <div class="muted">
+            Principal • Administration Block
+        </div>
+
+        <span class="badge available">
+            ● Available Now
+        </span>
+
+    </div>
+
+    <div>
+
+        <div class="muted">
+            Office
+        </div>
+
+        <b>
+            Principal's Office
+        </b>
+
+        <div class="muted">
+            Ground Floor • Admin Block
+        </div>
+
+    </div>
+
+</div>
+
+</div>
+
+
+<!-- Status Cards -->
+
+<div class="cards">
+
+<div class="card">
+
+    <div class="muted">
+        Current Status
+    </div>
+
+    <div class="num green">
+        Available
+    </div>
+
+    <div class="muted">
+        You can request a meeting
+    </div>
+
+</div>
+
+
+<div class="card">
+
+    <div class="muted">
+        Expected Free Time
+    </div>
+
+    <div class="num blue">
+        Now – 12:30 PM
+    </div>
+
+    <div class="muted">
+        Next scheduled activity: 12:30 PM
+    </div>
+
+</div>
+
+
+<div class="card">
+
+    <div class="muted">
+        Current Queue
+    </div>
+
+    <div class="num orange">
+        3
+    </div>
+
+    <div class="muted">
+        Students waiting
+    </div>
+
+</div>
+
+</div>
+
+
+<!-- Today's Schedule -->
+
+<div class="panel">
+
+<div class="section-title">
+
+    <h3>
+        Today's Availability
+    </h3>
+
+    <span class="muted">
+        Today
+    </span>
+
+</div>
+
+
+<div class="queue-row">
+
+    <div>
+        <b>
+            09:30 AM – 11:00 AM
+        </b>
+
+        <div class="muted">
+            Available
+        </div>
+    </div>
+
+    <span class="badge available">
+        Available
+    </span>
+
+</div>
+
+
+<div class="queue-row">
+
+    <div>
+        <b>
+            11:00 AM – 12:00 PM
+        </b>
+
+        <div class="muted">
+            Student meetings
+        </div>
+    </div>
+
+    <span class="badge available">
+        Appointments
+    </span>
+
+</div>
+
+
+<div class="queue-row">
+
+    <div>
+        <b>
+            12:00 PM – 01:00 PM
+        </b>
+
+        <div class="muted">
+            Lunch Break
+        </div>
+    </div>
+
+    <span class="badge busy">
+        Break
+    </span>
+
+</div>
+
+
+<div class="queue-row">
+
+    <div>
+        <b>
+            02:00 PM – 03:30 PM
+        </b>
+
+        <div class="muted">
+            Available for appointments
+        </div>
+    </div>
+
+    <span class="badge available">
+        Available
+    </span>
+
+</div>
+
+
+<div class="queue-row">
+
+    <div>
+        <b>
+            03:30 PM – 04:30 PM
+        </b>
+
+        <div class="muted">
+            Management Meeting
+        </div>
+    </div>
+
+    <span class="badge meeting">
+        Meeting
+    </span>
+
+</div>
+
+</div>
+
+
+<!-- Actions -->
+
+<div class="panel">
+
+<h3>
+    What do you need?
+</h3>
+
+<p class="muted" style="margin:7px 0 15px">
+    Choose an option instead of waiting outside the office.
+</p>
+
+<div style="
+display:grid;
+grid-template-columns:1fr 1fr;
+gap:12px;
+">
+
+<button class="primary"
+onclick="openModal('Dr. Meena Sharma','Principal')">
+
+📅 Book a Time Slot
+
+</button>
+
+
+<button class="secondary"
+onclick="joinQueue()">
+
+🎫 Join Digital Queue
+
+</button>
+
+</div>
+
+</div>
+
+</section>
+
+
+
+<!-- ================= APPOINTMENTS ================= -->
+
+<section id="appointments" class="hidden">
+
+<div class="section-title">
+
+<h2>
+    My Appointments
+</h2>
+
+</div>
+
+
+<div class="panel">
+
+<div class="queue-row">
+
+<div>
+
+<b>
+    Dr. Anil Kumar — HOD
+</b>
+
+<div class="muted">
+    Signature • Today, 2:30 PM
+</div>
+
+</div>
+
+<span class="badge available">
+    Confirmed
+</span>
+
+</div>
+
+
+<div class="queue-row">
+
+<div>
+
+<b>
+    Principal Office
+</b>
+
+<div class="muted">
+    Certificate approval • Tomorrow, 11:00 AM
+</div>
+
+</div>
+
+<span class="badge available">
+    Confirmed
+</span>
+
+</div>
+
+</div>
+
+</section>
+
+
+
+<!-- ================= QUEUE ================= -->
+
+<section id="queue" class="hidden">
+
+<div class="section-title">
+
+<h2>
+    My Queue
+</h2>
+
+</div>
+
+
+<div class="panel">
+
+<h3>
+    Principal's Office
+</h3>
+
+<p class="muted" style="margin-top:6px">
+
+Purpose:
+Signature for scholarship document
+
+</p>
+
+
+<div class="queue-row">
+
+<span>
+    Your position
+</span>
+
+<b class="blue">
+    #3
+</b>
+
+</div>
+
+
+<div class="queue-row">
+
+<span>
+    Estimated waiting time
+</span>
+
+<b>
+    25 minutes
+</b>
+
+</div>
+
+
+<div class="queue-row">
+
+<span>
+    Status
+</span>
+
+<span class="badge busy">
+    Waiting
+</span>
+
+</div>
+
+
+<button class="primary"
+style="margin-top:16px"
+onclick="leaveQueue()">
+
+Leave Queue
+
+</button>
+
+</div>
+
+</section>
+
+
+
+<!-- ================= STAFF ================= -->
+
+<section id="staff" class="hidden">
+
+<div class="section-title">
+
+<h2>
+    Staff Availability
+</h2>
+
+</div>
+
+
+<div class="staff-grid">
+
+<!-- Lecturer -->
+
+<div class="staff">
+
+<div class="staff-head">
+
+<div class="avatar">
+    AK
+</div>
+
+<div>
+
+<h3>
+    Dr. Anil Kumar
+</h3>
+
+<div class="muted">
+    HOD • CSE
+</div>
+
+<span class="badge busy">
+    Busy
+</span>
+
+</div>
+
+</div>
+
+
+<div class="details">
+
+🕒 Next available: 2:00 PM
+
+<br>
+
+📍 CSE Department
+
+</div>
+
+
+<button class="secondary"
+style="width:100%"
+onclick="notify()">
+
+View Availability
+
+</button>
+
+</div>
+
+
+
+<!-- Lecturer -->
+
+<div class="staff">
+
+<div class="staff-head">
+
+<div class="avatar">
+    PN
+</div>
+
+<div>
+
+<h3>
+    Prof. Priya N
+</h3>
+
+<div class="muted">
+    Lecturer • CSE
+</div>
+
+<span class="badge available">
+    Available
+</span>
+
+</div>
+
+</div>
+
+
+<div class="details">
+
+🕒 Available until 1:00 PM
+
+<br>
+
+📍 CSE-204
+
+</div>
+
+
+<button class="primary"
+style="width:100%"
+onclick="openModal('Prof. Priya N','Lecturer')">
+
+Book Appointment
+
+</button>
+
+</div>
+
+
+
+<!-- Admin -->
+
+<div class="staff">
+
+<div class="staff-head">
+
+<div class="avatar">
+    AO
+</div>
+
+<div>
+
+<h3>
+    Admin Office
+</h3>
+
+<div class="muted">
+    Administrative Staff
+</div>
+
+<span class="badge busy">
+    Busy
+</span>
+
+</div>
+
+</div>
+
+
+<div class="details">
+
+🕒 Next available: 1:30 PM
+
+<br>
+
+📍 Admin Block
+
+</div>
+
+
+<button class="secondary"
+style="width:100%"
+onclick="notify()">
+
+View Availability
+
+</button>
+
+</div>
+
+</div>
+
+</section>
+
+</main>
+
+</div>
+
+
+
+<!-- ================= BOOKING MODAL ================= -->
+
+<div class="modal-bg" id="modal">
+
+<div class="modal">
+
+<h2>
+    Book Appointment
+</h2>
+
+<p class="muted"
+id="modalInfo">
+</p>
+
+
+<label>
+    Purpose
+</label>
+
+<select id="purpose">
+
+<option>
+    Signature
+</option>
+
+<option>
+    Document Approval
+</option>
+
+<option>
+    Academic Discussion
+</option>
+
+<option>
+    Scholarship Document
+</option>
+
+<option>
+    Other
+</option>
+
+</select>
+
+
+<label>
+    Preferred Time
+</label>
+
+<select id="slot">
+
+<option>
+    10:30 AM
+</option>
+
+<option>
+    11:00 AM
+</option>
+
+<option>
+    11:30 AM
+</option>
+
+<option>
+    02:00 PM
+</option>
+
+<option>
+    02:30 PM
+</option>
+
+<option>
+    03:00 PM
+</option>
+
+</select>
+
+
+<div class="modal-actions">
+
+<button class="secondary"
+onclick="closeModal()">
+
+Cancel
+
+</button>
+
+
+<button class="primary"
+onclick="confirmBooking()">
+
+Confirm
+
+</button>
+
+</div>
+
+</div>
+
+</div>
+
+
+
+<!-- Toast -->
+
+<div class="toast" id="toast">
+</div>
+
+
+
+<script>
+
+/* ================= PAGE NAVIGATION ================= */
+
+function showPage(page, button) {
+
+    const pages = [
+        "dashboard",
+        "principal",
+        "appointments",
+        "queue",
+        "staff"
+    ];
+
+    pages.forEach(function(item) {
+
+        document
+        .getElementById(item)
+        .classList
+        .add("hidden");
+
+    });
+
+
+    document
+    .getElementById(page)
+    .classList
+    .remove("hidden");
+
+
+    document
+    .querySelectorAll(".nav button")
+    .forEach(function(btn) {
+
+        btn.classList.remove("active");
+
+    });
+
+
+    if (button) {
+        button.classList.add("active");
+    }
+
+
+    const title = document.getElementById("pageTitle");
+    const subtitle = document.getElementById("pageSub");
+
+
+    if (page === "dashboard") {
+
+        title.innerText =
+        "Good morning, Student 👋";
+
+        subtitle.innerText =
+        "Check availability before visiting the office.";
+
+    }
+
+    else if (page === "principal") {
+
+        title.innerText =
+        "Principal Availability";
+
+        subtitle.innerText =
+        "Check the Principal before visiting the office.";
+
+    }
+
+    else if (page === "appointments") {
+
+        title.innerText =
+        "My Appointments";
+
+        subtitle.innerText =
+        "Manage your upcoming meetings.";
+
+    }
+
+    else if (page === "queue") {
+
+        title.innerText =
+        "My Queue";
+
+        subtitle.innerText =
+        "Track your current waiting position.";
+
+    }
+
+    else if (page === "staff") {
+
+        title.innerText =
+        "Staff Availability";
+
+        subtitle.innerText =
+        "Check staff availability before visiting.";
+
+    }
+
+}
+
+
+/* ================= MODAL ================= */
+
+function openModal(name, role) {
+
+    document.getElementById("modal").style.display =
+    "flex";
+
+    document.getElementById("modalInfo").innerText =
+    name + " • " + role;
+
+}
+
+
+function closeModal() {
+
+    document.getElementById("modal").style.display =
+    "none";
+
+}
+
+
+/* ================= BOOK APPOINTMENT ================= */
+
+function confirmBooking() {
+
+    closeModal();
+
+    showToast(
+        "✅ Appointment booked successfully!"
+    );
+
+}
+
+
+/* ================= JOIN QUEUE ================= */
+
+function joinQueue() {
+
+    showToast(
+        "🎫 You joined the Principal's queue. Your position is #4."
+    );
+
+}
+
+
+/* ================= LEAVE QUEUE ================= */
+
+function leaveQueue() {
+
+    showToast(
+        "You have left the queue."
+    );
+
+}
+
+
+/* ================= NOTIFICATION ================= */
+
+function notify() {
+
+    showToast(
+        "📢 Availability details updated."
+    );
+
+}
+
+
+/* ================= TOAST ================= */
+
+function showToast(message) {
+
+    const toast =
+    document.getElementById("toast");
+
+    toast.innerText =
+    message;
+
+    toast.style.display =
+    "block";
+
+
+    setTimeout(function() {
+
+        toast.style.display =
+        "none";
+
+    }, 3000);
+
+}
+
+</script>
+
+</body>
+      </html>
